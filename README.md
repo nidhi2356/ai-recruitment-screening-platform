@@ -1,106 +1,187 @@
 # AI Recruitment Screening Platform
 
-An AI-powered recruitment screening system that helps organizations efficiently filter job applicants, shortlist qualified candidates, and communicate hiring decisions at scale.
+An AI-powered recruitment screening platform that helps organizations automate candidate evaluation, streamline hiring workflows, and reduce manual screening effort using Large Language Models (LLMs).
 
-This platform enables recruiters to define custom job application forms, collect resumes before a deadline, and leverage AI to evaluate candidates based on recruiter-defined criteria, drastically reducing manual screening effort.
+The platform enables recruiters to create custom job application forms, collect resumes before a deadline, filter applicants using AI-powered criteria, and send personalized hiring decisions automatically.
 
 ---
 
-## Features
+## 🚀 Features
 
-### Organization & Recruiter Management
-- Organization signup with email verification
-- Secure authentication using JWT
+### 🏢 Organization & Recruiter Management
+- Organization registration with email verification
+- Secure JWT-based authentication
 - Recruiter login and job management
 
-### Job Application Management
-- Create custom job application forms:
-  - Text-based forms
-  - Resume upload–only forms
-- Automatically generated public application URLs
+### 📋 Job Application Management
+- Create custom job application forms
+- Support for:
+  - Text-based application forms
+  - Resume upload-only forms
+- Automatic public application URL generation
 - Application deadline enforcement
 
-### Resume Handling
-- Resume uploads stored securely using **Cloudinary**
-- Resume text extraction using **Apache PDFBox**
-- Token estimation using **jtokkit**
-- Structured candidate data persistence in **PostgreSQL**
+### 📄 Resume Processing
+- Secure resume uploads using Cloudinary
+- Resume text extraction with Apache PDFBox
+- Token estimation using jtokkit
+- Candidate data stored in PostgreSQL
 
-### AI-Powered Candidate Filtering
-- Recruiter-defined filtering criteria via prompt input
-- AI agent evaluates candidates using:
-  - **LangChain4j**
-  - **Ollama (LLaMA 3.2 : 1B open-source model)**
-- Returns ranked or matching candidates based on requirements
+### 🤖 AI-Powered Candidate Screening
+- Recruiter-defined filtering prompts
+- AI evaluates resumes and applications using:
+  - LangChain4j
+  - Ollama (LLaMA 3.2 : 1B)
+- Shortlists candidates based on recruiter requirements
 
-### Candidate Decision Workflow
-- Accepted and Rejected candidate carts
-- Ability to move candidates between carts before final decision
-- Human-in-the-loop AI-assisted decision making
+### 👨‍💼 Human-in-the-Loop Decision Making
+- Separate Accepted and Rejected candidate carts
+- Recruiters can review AI recommendations
+- Candidates can be moved between carts before finalizing decisions
 
-### Automated Candidate Communication
-- AI-generated personalized acceptance and rejection messages
-- Email delivery via **RabbitMQ-backed mail queue**
-- Scalable and non-blocking email processing
+### 📧 Automated Candidate Communication
+- AI-generated personalized acceptance emails
+- AI-generated personalized rejection emails
+- Asynchronous email delivery using RabbitMQ
+- Non-blocking email processing for scalability
 
 ---
 
-## Tech Stack
+# 🏗️ System Architecture
+
+```
+                    Applicants
+                        │
+                        ▼
+           Public Application Form
+                        │
+                        ▼
+              Resume Upload (Cloudinary)
+                        │
+                        ▼
+          Resume Parsing (Apache PDFBox)
+                        │
+                        ▼
+             PostgreSQL Candidate Data
+                        │
+                        ▼
+         AI Screening (LangChain4j + Ollama)
+                        │
+                        ▼
+      Accepted Candidates / Rejected Candidates
+                        │
+                        ▼
+        AI Email Generation + RabbitMQ Queue
+                        │
+                        ▼
+                 Candidate Notification
+```
+
+---
+
+# 🛠️ Tech Stack
 
 | Category | Technology |
-|-------|------------|
+|----------|------------|
 | Backend | Java, Spring Boot |
 | AI / LLM | LangChain4j, Ollama (LLaMA 3.2 : 1B) |
 | Database | PostgreSQL |
 | Authentication | JWT |
-| Messaging / Queue | RabbitMQ |
 | File Storage | Cloudinary |
 | Resume Parsing | Apache PDFBox |
 | Token Estimation | jtokkit |
+| Messaging Queue | RabbitMQ |
 | Build Tool | Maven |
-| API Style | REST |
+| API | REST APIs |
 
 ---
 
-## How It Works
+# ⚙️ Workflow
 
-1. **Organization registers** → verifies email → logs in
-2. Recruiter **creates a job opening** and custom application form
-3. Platform generates a **public application URL**
-4. Applicants submit applications **before deadline**
-5. Recruiter provides **AI filtering prompts**
-6. AI analyzes resumes and application data
-7. Recruiter reviews AI-matched candidates
-8. Candidates are sorted into **Accepted / Rejected carts**
-9. AI generates **personalized emails**
-10. Emails are delivered asynchronously via RabbitMQ
-
----
-
-## Security & Reliability
-- JWT-based authentication
-- Deadline enforcement for fairness
-- Asynchronous email processing
-- Open-source AI model (no vendor lock-in)
+1. Organization registers and verifies email.
+2. Recruiter logs into the platform.
+3. Recruiter creates a job opening.
+4. A public application link is generated.
+5. Applicants submit resumes before the deadline.
+6. Recruiter enters AI filtering criteria.
+7. AI analyzes resumes and application data.
+8. Matching candidates are shortlisted.
+9. Recruiter reviews and finalizes selections.
+10. AI generates personalized emails.
+11. RabbitMQ processes and delivers emails asynchronously.
 
 ---
 
-## Use Cases
+# 🔐 Security Features
+
+- JWT Authentication
+- Email Verification
+- Application Deadline Enforcement
+- Secure Resume Storage
+- Asynchronous Email Processing
+- Open-source LLM (No Vendor Lock-in)
+
+---
+
+# 💡 Use Cases
+
 - High-volume recruitment
-- Resume-heavy hiring pipelines
-- Early-stage startups and HR teams
-- Organizations seeking unbiased AI-assisted screening
+- Campus hiring
+- Startup recruitment
+- Enterprise HR automation
+- Resume-heavy hiring workflows
+- AI-assisted candidate screening
 
 ---
 
-## Future Enhancements
-- Candidate scoring & ranking
+# 📌 Future Enhancements
+
+- Candidate scoring and ranking
 - Interview scheduling integration
 - Recruiter analytics dashboard
 - Multi-language resume support
-- Fine-tuned domain-specific AI models
+- Domain-specific fine-tuned AI models
+- Role-based access control
+- AI interview question generation
 
 ---
 
-## Author
-- Samuel Mbanisi (Backend Developer | AI Systems)
+# 📂 Project Structure
+
+```
+AI-Recruitment-Screening-Platform
+│
+├── backend/
+│   ├── src/
+│   ├── pom.xml
+│   └── ...
+│
+├── frontend/
+│   ├── src/
+│   ├── package.json
+│   └── ...
+│
+└── README.md
+```
+
+---
+
+# 🎯 Advantages
+
+- Saves recruiter time
+- Automates resume screening
+- AI-assisted decision making
+- Scalable architecture
+- Personalized candidate communication
+- Human-in-the-loop validation
+- Easy integration with existing recruitment workflows
+
+---
+
+# 👩‍💻 Author
+
+**Nidhi**
+
+GitHub: https://github.com/nidhi2356
+
+---
